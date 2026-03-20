@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\caption{Unified Baseline Comparison: Static Fit}
+\label{tab:unified_comparison}
+\small
+\begin{tabular}{llcccc}
+\toprule
+Model & Outcome & $N$ & Accuracy & Quad.\ $\kappa$ & JSD \\
+\midrule
+B1 Ordered Logit & h5103 & 10,294 & 0.451 & 0.207 & 0.135 \\
+B2 XGBoost & h5103 & 10,294 & 0.465 & 0.277 & 0.098 \\
+B3a LLM & h5103 & 200 & 0.330 & 0.216 & 0.290 \\
+\midrule
+B1 Ordered Logit & h5104 & 10,288 & 0.467 & 0.183 & 0.070 \\
+B2 XGBoost & h5104 & 10,288 & 0.485 & 0.202 & 0.066 \\
+B3a LLM & h5104 & 200 & 0.425 & 0.209 & 0.250 \\
+\midrule
+B1 Ordered Logit & h5105 & 10,239 & 0.469 & 0.200 & 0.078 \\
+B2 XGBoost & h5105 & 10,239 & 0.548 & 0.192 & 0.034 \\
+B3a LLM & h5105 & 200 & 0.385 & 0.086 & 0.435 \\
+\bottomrule
+\end{tabular}
+\vspace{0.4em}
+\begin{minipage}{0.95\textwidth}
+\footnotesize Notes: B1 and B2 are evaluated on variable-specific 70/30 holdout test sets from the 2019 cross-section ($N=10{,}294$ for \texttt{h5103}, $N=10{,}288$ for \texttt{h5104}, and $N=10{,}239$ for \texttt{h5105}). B3a uses a separate random sample of 200 LLM agents. JSD denotes Jensen--Shannon divergence between predicted and empirical score distributions.
+\end{minipage}
+\end{table}

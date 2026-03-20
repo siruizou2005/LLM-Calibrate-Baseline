@@ -1,0 +1,13 @@
+treat_var,treated_group,control_group,y_var,coef_logodds,odds_ratio,se,pval,sig,converged,n_obs,n_treat
+treat_disaster,single_negative_shock_only,strict_no_post2017_event,h5103,0.394,1.4829,0.1093,0.0003,***,True,9743,310
+treat_disaster,single_negative_shock_only,strict_no_post2017_event,h5104,0.6456,1.9071,0.1108,0.0,***,True,9746,310
+treat_disaster,single_negative_shock_only,strict_no_post2017_event,h5105,-0.0473,0.9538,0.1122,0.673,,True,9733,311
+treat_manmade,single_negative_shock_only,strict_no_post2017_event,h5103,0.6413,1.8989,0.2379,0.007,***,True,9494,61
+treat_manmade,single_negative_shock_only,strict_no_post2017_event,h5104,0.4193,1.5209,0.2496,0.093,*,True,9496,60
+treat_manmade,single_negative_shock_only,strict_no_post2017_event,h5105,-0.3953,0.6735,0.2466,0.1089,,True,9483,61
+treat_illness,single_negative_shock_only,strict_no_post2017_event,h5103,0.9172,2.5023,0.1094,0.0,***,True,9727,294
+treat_illness,single_negative_shock_only,strict_no_post2017_event,h5104,0.2766,1.3186,0.1126,0.014,**,True,9731,295
+treat_illness,single_negative_shock_only,strict_no_post2017_event,h5105,-0.6039,0.5467,0.1165,0.0,***,True,9718,296
+treat_econ,single_negative_shock_only,strict_no_post2017_event,h5103,2.142,8.5161,0.4551,0.0,***,True,9453,20
+treat_econ,single_negative_shock_only,strict_no_post2017_event,h5104,0.5538,1.7398,0.4831,0.2517,,True,9456,20
+treat_econ,single_negative_shock_only,strict_no_post2017_event,h5105,-0.0569,0.9447,0.4481,0.8989,,True,9442,20

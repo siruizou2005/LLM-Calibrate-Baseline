@@ -1,0 +1,13 @@
+shock,shock_label,target,target_label,treated_year_rule,n_total,n_treat,n_control,n_train,n_test,accuracy,kappa_quadratic,jsd,best_params,status
+disaster,Natural disaster,h5103,Income-expense balance,shock_year==2018,9809,261,9548,6866.0,2943.0,0.437,0.101,0.162568,"{""learning_rate"": 0.05, ""max_depth"": 3, ""n_estimators"": 100}",ok
+disaster,Natural disaster,h5104,Perceived income change,shock_year==2018,9811,260,9551,6867.0,2944.0,0.4599,0.1351,0.081428,"{""learning_rate"": 0.05, ""max_depth"": 3, ""n_estimators"": 100}",ok
+disaster,Natural disaster,h5105,Perceived consumption change,shock_year==2018,9799,261,9538,6859.0,2940.0,0.4327,0.093,0.093034,"{""learning_rate"": 0.05, ""max_depth"": 3, ""n_estimators"": 100}",ok
+manmade,Man-made shock,h5103,Income-expense balance,shock_year==2018,9599,51,9548,6719.0,2880.0,0.4372,0.103,0.15748,"{""learning_rate"": 0.05, ""max_depth"": 3, ""n_estimators"": 100}",ok
+manmade,Man-made shock,h5104,Perceived income change,shock_year==2018,9602,51,9551,6721.0,2881.0,0.4672,0.1234,0.076142,"{""learning_rate"": 0.05, ""max_depth"": 3, ""n_estimators"": 100}",ok
+manmade,Man-made shock,h5105,Perceived consumption change,shock_year==2018,9589,51,9538,6712.0,2877.0,0.44,0.0922,0.089445,"{""learning_rate"": 0.05, ""max_depth"": 3, ""n_estimators"": 100}",ok
+illness,Serious illness,h5103,Income-expense balance,shock_year==2018,9794,246,9548,6855.0,2939.0,0.4382,0.1107,0.162244,"{""learning_rate"": 0.05, ""max_depth"": 3, ""n_estimators"": 100}",ok
+illness,Serious illness,h5104,Perceived income change,shock_year==2018,9797,246,9551,6857.0,2940.0,0.4595,0.1017,0.077915,"{""learning_rate"": 0.05, ""max_depth"": 3, ""n_estimators"": 100}",ok
+illness,Serious illness,h5105,Perceived consumption change,shock_year==2018,9786,248,9538,6850.0,2936.0,0.4261,0.1016,0.074649,"{""learning_rate"": 0.05, ""max_depth"": 3, ""n_estimators"": 100}",ok
+econ,Economic deterioration,h5103,Income-expense balance,shock_year==2018,9565,17,9548,,,,,,,skipped
+econ,Economic deterioration,h5104,Perceived income change,shock_year==2018,9568,17,9551,,,,,,,skipped
+econ,Economic deterioration,h5105,Perceived consumption change,shock_year==2018,9555,17,9538,,,,,,,skipped

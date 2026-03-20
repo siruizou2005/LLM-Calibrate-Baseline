@@ -1,0 +1,13 @@
+shock,shock_label,target,target_label,treated_year_rule,n_total,n_treat,n_control,n_train,n_test,accuracy,kappa_quadratic,jsd,status
+disaster,Natural disaster,h5103,Income-expense balance,shock_year==2018,9809,261,9548,6866.0,2943.0,0.437,0.1048,0.168357,ok
+disaster,Natural disaster,h5104,Perceived income change,shock_year==2018,9811,260,9551,6867.0,2944.0,0.4572,0.1295,0.081989,ok
+disaster,Natural disaster,h5105,Perceived consumption change,shock_year==2018,9799,261,9538,6859.0,2940.0,0.432,0.1078,0.104443,ok
+manmade,Man-made shock,h5103,Income-expense balance,shock_year==2018,9599,51,9548,6719.0,2880.0,0.4313,0.1035,0.161461,ok
+manmade,Man-made shock,h5104,Perceived income change,shock_year==2018,9602,51,9551,6721.0,2881.0,0.4682,0.1398,0.079984,ok
+manmade,Man-made shock,h5105,Perceived consumption change,shock_year==2018,9589,51,9538,6712.0,2877.0,0.4247,0.0816,0.099942,ok
+illness,Serious illness,h5103,Income-expense balance,shock_year==2018,9794,246,9548,6855.0,2939.0,0.4386,0.1198,0.164887,ok
+illness,Serious illness,h5104,Perceived income change,shock_year==2018,9797,246,9551,6857.0,2940.0,0.4571,0.1065,0.080736,ok
+illness,Serious illness,h5105,Perceived consumption change,shock_year==2018,9786,248,9538,6850.0,2936.0,0.4295,0.1126,0.099284,ok
+econ,Economic deterioration,h5103,Income-expense balance,shock_year==2018,9565,17,9548,,,,,,skipped
+econ,Economic deterioration,h5104,Perceived income change,shock_year==2018,9568,17,9551,,,,,,skipped
+econ,Economic deterioration,h5105,Perceived consumption change,shock_year==2018,9555,17,9538,,,,,,skipped

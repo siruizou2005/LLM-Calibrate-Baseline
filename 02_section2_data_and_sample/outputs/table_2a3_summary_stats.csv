@@ -1,0 +1,27 @@
+Variable,Type,Full_mean,Full_sd,Track_mean,Track_sd,p_value
+Age (years),continuous,56.37,13.71,58.14,12.71,0.000
+Male (%),binary,75.3\%,,77.0\%,,0.000
+Education,categorical_header,,,,,0.000
+  No schooling,categorical_level,7.5\%,,8.6\%,,
+  Primary school,categorical_level,24.8\%,,28.4\%,,
+  Middle school,categorical_level,34.4\%,,35.5\%,,
+  High school,categorical_level,14.5\%,,13.8\%,,
+  Vocational school,categorical_level,4.6\%,,3.8\%,,
+  Junior college,categorical_level,7.0\%,,5.5\%,,
+  University,categorical_level,6.4\%,,4.1\%,,
+  Master's,categorical_level,0.7\%,,0.3\%,,
+  PhD,categorical_level,0.1\%,,0.0\%,,
+Rural (%),binary,35.4\%,,44.3\%,,0.000
+Region,categorical_header,,,,,0.000
+  East,categorical_level,37.3\%,,36.5\%,,
+  Central,categorical_level,21.7\%,,19.7\%,,
+  West,categorical_level,30.2\%,,32.8\%,,
+  Northeast,categorical_level,10.7\%,,11.1\%,,
+Annual household income (CNY),continuous,79425.48,200324.04,73851.09,238830.09,0.019
+Total household assets (CNY),continuous,1031335.25,2140048.21,913483.51,1890283.49,0.000
+Annual household consumption (CNY),continuous,75633.99,86070.61,68666.84,76442.81,0.000
+Total household debt (CNY),continuous,73600.78,295746.64,57582.00,260674.93,0.000
+Income vs Expenses (h5103),continuous,3.12,1.02,3.11,1.03,0.373
+Consumption vs Last Year (h5104),continuous,2.76,0.95,2.78,0.95,0.031
+Expected Consumption Next Year (h5105),continuous,2.30,0.88,2.35,0.88,0.000
+Risk Preference 2019 (h3104),continuous,4.62,1.16,4.67,1.13,0.000

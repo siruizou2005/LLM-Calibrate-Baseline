@@ -1,0 +1,6 @@
+dim,test,p,warn
+City/Rural,chi2,0.0179,True
+Region,chi2,0.4661,False
+Education,chi2,0.042,True
+Age,KS,0.7422,False
+Income 2017,KS,0.1349,False

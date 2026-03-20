@@ -1,0 +1,13 @@
+shock,shock_label,target,target_label,pure_col,treated_year_rule,n_total,n_treat,n_control,valid_classes,task_status,skip_reason,split_stratified,split_note,n_train,n_test,ordered_logit_status,xgboost_status
+disaster,Natural disaster,h5103,Income-expense balance,pure_disaster,shock_year==2018,9809,261,9548,"1.0,2.0,3.0,4.0,5.0",ok,,True,stratified,6866.0,2943.0,ok,ok
+disaster,Natural disaster,h5104,Perceived income change,pure_disaster,shock_year==2018,9811,260,9551,"1.0,2.0,3.0,4.0,5.0",ok,,True,stratified,6867.0,2944.0,ok,ok
+disaster,Natural disaster,h5105,Perceived consumption change,pure_disaster,shock_year==2018,9799,261,9538,"1.0,2.0,3.0,4.0,5.0",ok,,True,stratified,6859.0,2940.0,ok,ok
+manmade,Man-made shock,h5103,Income-expense balance,pure_manmade,shock_year==2018,9599,51,9548,"1.0,2.0,3.0,4.0,5.0",ok,,True,stratified,6719.0,2880.0,ok,ok
+manmade,Man-made shock,h5104,Perceived income change,pure_manmade,shock_year==2018,9602,51,9551,"1.0,2.0,3.0,4.0,5.0",ok,,True,stratified,6721.0,2881.0,ok,ok
+manmade,Man-made shock,h5105,Perceived consumption change,pure_manmade,shock_year==2018,9589,51,9538,"1.0,2.0,3.0,4.0,5.0",ok,,True,stratified,6712.0,2877.0,ok,ok
+illness,Serious illness,h5103,Income-expense balance,pure_illness,shock_year==2018,9794,246,9548,"1.0,2.0,3.0,4.0,5.0",ok,,True,stratified,6855.0,2939.0,ok,ok
+illness,Serious illness,h5104,Perceived income change,pure_illness,shock_year==2018,9797,246,9551,"1.0,2.0,3.0,4.0,5.0",ok,,True,stratified,6857.0,2940.0,ok,ok
+illness,Serious illness,h5105,Perceived consumption change,pure_illness,shock_year==2018,9786,248,9538,"1.0,2.0,3.0,4.0,5.0",ok,,True,stratified,6850.0,2936.0,ok,ok
+econ,Economic deterioration,h5103,Income-expense balance,pure_econ,shock_year==2018,9565,17,9548,"1.0,2.0,3.0,4.0,5.0",skipped,n_treat<20,False,not_run,,,not_run,not_run
+econ,Economic deterioration,h5104,Perceived income change,pure_econ,shock_year==2018,9568,17,9551,"1.0,2.0,3.0,4.0,5.0",skipped,n_treat<20,False,not_run,,,not_run,not_run
+econ,Economic deterioration,h5105,Perceived consumption change,pure_econ,shock_year==2018,9555,17,9538,"1.0,2.0,3.0,4.0,5.0",skipped,n_treat<20,False,not_run,,,not_run,not_run

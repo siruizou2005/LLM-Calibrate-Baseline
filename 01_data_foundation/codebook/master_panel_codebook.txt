@@ -1,0 +1,224 @@
+master_panel / master_panel_tracking Codebook
+=============================================
+
+版本日期：2026-03-20
+位置：
+  - Data-panel/master_panel.csv
+  - Data-panel/master_panel_tracking.csv
+
+一、文件概览
+------------
+
+1. master_panel.csv
+   - 行数：34,643
+   - 列数：112
+   - 含义：以 2019 年 CHFS 家庭样本为主表，按 hhid 左连接 2019/2017/2015 多个来源文件形成的家庭面板总表。
+   - 特点：包含全部 2019 家庭。对 2019 新访户，2017/2015 对应字段通常为空。
+
+2. master_panel_tracking.csv
+   - 行数：12,638
+   - 列数：112
+   - 含义：从 master_panel.csv 中筛出的 2015-2017-2019 三波平衡追踪样本。
+   - 特点：字段与 master_panel.csv 完全相同，只是样本范围更窄。
+
+3. 主键
+   - hhid：家庭追踪 ID，也是跨年合并键。
+
+4. 两个文件的关系
+   - master_panel_tracking.csv = master_panel.csv 中 panel_15_17_19 == 1 的子样本。
+
+
+二、构造口径
+------------
+
+1. 基础表
+   - 2019/chfs2019_hh_pub_v1_20260131.dta
+
+2. 依次左连接的来源
+   - 2019/chfs2019_master_hh_pub_v1_20260131.dta
+   - 2019/chfs2019_ind_pub_v1_20260131.dta（仅 hhead == 1，即户主）
+   - 2017/chfs2017_hh_202206.dta
+   - 2017/chfs2017_master_202206.dta（原文件为个人层面，先按 hhid 去重取首条）
+   - 2017/chfs2017_ind_202206.dta（仅 hhead == 1）
+   - 2015/chfs2015_hh_20191120_version14.dta
+   - 2015/chfs2015_ind_20191120_version14.dta（仅 hhead == 1）
+
+3. 追踪样本定义
+   - panel_15_17_19 = 1 当且仅当同时满足：
+     (a) istracking == 1
+     (b) hhid 不以 “2019” 开头
+     (c) total_asset_15 非缺失
+
+4. 命名规则
+   - 不带后缀的 h310* / h3117* / h510*、地理变量、权重变量：主要来自 2019 年。
+   - *_19：2019 年金额类变量。
+   - *_17：2017 年变量。
+   - *_15：2015 年变量。
+   - age_19 / age_17 / age_15 为派生变量，分别等于调查年份减出生年。
+   - hhwage_inc_adj、agri_inc_adj、busi_inc_adj、prop_inc_adj、transfer_inc_adj 虽未带 _19，实际均为 2019 年调整后收入分项。
+
+5. 使用提醒
+   - 金额口径、缺失值口径、分类编码均沿用 CHFS 原始数据。
+   - master_panel.csv 中 2017/2015 变量的缺失，很多是因为该户不在更早波次，不一定是问卷漏答。
+   - master_panel_tracking.csv 中 panel_15_17_19 一列恒为 1。
+
+
+三、变量字典
+------------
+
+A. 标识与样本标记
+
+hhid                | 来源：2019_hh 基础键 | 家庭追踪 ID，跨年合并主键
+istracking          | 来源：2019_hh       | 2019 是否为追访家庭，1=追访，0=新访
+panel_15_17_19      | 派生变量            | 2015-2017-2019 三波平衡追踪样本标记
+
+
+B. 2019 家庭主观题与冲击变量（来自 2019_hh）
+
+h3101               | 2019_hh | 对经济、金融的关注程度
+h3104               | 2019_hh | 投资倾向类型 / 风险偏好
+h3105               | 2019_hh | 利率计算题：1 年后获得的本金和利息
+h3106               | 2019_hh | 通胀题：1 年后能买到的东西数量多少
+h3112               | 2019_hh | 主板股票和创业板股票中哪类风险更大
+h3113               | 2019_hh | 偏股型基金和偏债型基金中哪类风险更大
+h3117               | 2019_hh | 发生重大影响的事件（多选母题）
+h3117_1_mc          | 2019_hh | 自然灾害
+h3117_2_mc          | 2019_hh | 人为灾害
+h3117_3_mc          | 2019_hh | 重大疾病
+h3117_4_mc          | 2019_hh | 家庭经济状况急剧恶化
+h3117_5_mc          | 2019_hh | 意外之财
+h3117_7788_mc       | 2019_hh | 都没有
+h3117_exinteger1    | 2019_hh | 自然灾害发生年份
+h3117_exinteger2    | 2019_hh | 人为灾害发生年份
+h3117_exinteger3    | 2019_hh | 重大疾病发生年份
+h3117_exinteger4    | 2019_hh | 家庭经济状况急剧恶化发生年份
+h3117_exinteger5    | 2019_hh | 意外之财发生年份
+h5101               | 2019_hh | 个税新政实施后收入是否增加
+h5102               | 2019_hh | 个税新政实施后消费支出是否增加
+h5103               | 2019_hh | 总体收支状况
+h5104               | 2019_hh | 去年总收入与 2016 年相比的变化
+h5105               | 2019_hh | 去年总消费支出与 2016 年相比的变化
+
+
+C. 2019 地理、权重、收入、消费、资产负债（来自 2019_master_hh）
+
+rural               | 2019_master_hh | 城乡标记，1=乡村，0=城镇
+istowns             | 2019_master_hh | 乡镇标记，1=乡镇，0=非乡镇
+prov                | 2019_master_hh | 省份
+prov_code           | 2019_master_hh | 省国标码
+city_lab            | 2019_master_hh | 城市伪码
+county_lab          | 2019_master_hh | 区县伪码
+region              | 2019_master_hh | 中东西东北地区分布
+city_level          | 2019_master_hh | 一二三线城市划分
+wgt_hh              | 2019_master_hh | 家庭权重（城乡调整）
+total_income_19     | 2019_master_hh | 2019 家庭总收入
+hhwage_inc_19       | 2019_master_hh | 2019 工资性收入
+agri_inc_19         | 2019_master_hh | 2019 农业收入
+busi_inc_19         | 2019_master_hh | 2019 工商业收入
+prop_inc_19         | 2019_master_hh | 2019 财产性收入
+transfer_inc_19     | 2019_master_hh | 2019 转移性收入
+total_income_adj_19 | 2019_master_hh | 2019 调整后家庭总收入
+hhwage_inc_adj      | 2019_master_hh | 2019 调整后工资性收入
+agri_inc_adj        | 2019_master_hh | 2019 调整后农业收入
+busi_inc_adj        | 2019_master_hh | 2019 调整后工商业收入
+prop_inc_adj        | 2019_master_hh | 2019 调整后财产性收入
+transfer_inc_adj    | 2019_master_hh | 2019 调整后转移性收入
+total_consump_19    | 2019_master_hh | 2019 家庭总消费
+food_con            | 2019_master_hh | 2019 食品消费
+resident_con        | 2019_master_hh | 2019 居住消费
+travel_con          | 2019_master_hh | 2019 交通通信消费
+educ_con            | 2019_master_hh | 2019 教育文娱消费
+medical_con         | 2019_master_hh | 2019 医疗保健消费
+total_asset_19      | 2019_master_hh | 2019 家庭总资产
+house_asset_19      | 2019_master_hh | 2019 住房资产
+fina_asset_19       | 2019_master_hh | 2019 金融资产
+total_debt_19       | 2019_master_hh | 2019 家庭总负债
+house_debt_19       | 2019_master_hh | 2019 住房负债
+house_comp_19       | 2019_master_hh | 2019 房屋拆迁补偿
+land_comp           | 2019_master_hh | 2019 土地征收补偿
+hhmed_reimb         | 2019_master_hh | 2019 家庭医保报销
+
+
+D. 2019 户主人口学变量（来自 2019_ind，hhead==1）
+
+sex_19              | 2019_ind | 2019 户主性别
+birthyr_19          | 2019_ind | 2019 户主出生年
+edu_19              | 2019_ind | 2019 户主文化程度
+age_19              | 派生变量 | 2019 户主年龄 = 2019 - birthyr_19
+
+
+E. 2017 家庭主观题（来自 2017_hh）
+
+h3101_17            | 2017_hh | 2017 对经济、金融的关注程度
+h3104_17            | 2017_hh | 2017 投资倾向类型 / 风险偏好
+h3105_17            | 2017_hh | 2017 利率计算题
+h3106_17            | 2017_hh | 2017 通胀题
+h3107_17            | 2017_hh | 2017 两类彩票选择
+h3108_17            | 2017_hh | 2017 一半损失 25 元、一半获得 x 元时的最低接受值
+h3109_17            | 2017_hh | 2017 一半损失 100 元、一半获得 y 元时的最低接受值
+h3110_17            | 2017_hh | 2017 对股票、债券、基金的了解程度
+h3111_17            | 2017_hh | 2017 股票与基金风险比较
+h3112_17            | 2017_hh | 2017 主板与创业板风险比较
+h3113_17            | 2017_hh | 2017 偏股型基金与偏债型基金风险比较
+h3114_17            | 2017_hh | 2017 国债与公司债风险比较
+h3115_17            | 2017_hh | 2017 是否认为分散投资风险更低
+
+
+F. 2017 家庭特征与金额变量（来自 2017_master，先按 hhid 去重）
+
+rural_17            | 2017_master | 2017 城乡标记
+weight_hh_17        | 2017_master | 2017 家庭权重
+prov_17             | 2017_master | 2017 省份
+prov_code_17        | 2017_master | 2017 省国标码
+total_income_17     | 2017_master | 2017 家庭总收入
+total_consump_17    | 2017_master | 2017 家庭总消费
+total_asset_17      | 2017_master | 2017 家庭总资产
+total_debt_17       | 2017_master | 2017 家庭总负债
+hhwage_inc_17       | 2017_master | 2017 工资性收入
+agri_inc_17         | 2017_master | 2017 农业收入
+busi_inc_17         | 2017_master | 2017 工商业收入
+prop_inc_17         | 2017_master | 2017 财产性收入
+transfer_inc_17     | 2017_master | 2017 转移性收入
+food_con_17         | 2017_master | 2017 食品消费
+medical_con_17      | 2017_master | 2017 医疗保健消费
+fina_asset_17       | 2017_master | 2017 金融资产
+agri_asset_17       | 2017_master | 2017 农业资产
+busi_asset_17       | 2017_master | 2017 工商业资产
+house_asset_17      | 2017_master | 2017 房屋资产
+fina_debt_17        | 2017_master | 2017 金融负债
+house_debt_17       | 2017_master | 2017 房屋负债
+
+
+G. 2017 户主人口学变量（来自 2017_ind，hhead==1）
+
+sex_17              | 2017_ind | 2017 户主性别
+birthyr_17          | 2017_ind | 2017 户主出生年
+edu_17              | 2017_ind | 2017 户主文化程度
+age_17              | 派生变量 | 2017 户主年龄 = 2017 - birthyr_17
+
+
+H. 2015 家庭变量（来自 2015_hh）
+
+risk_15             | 2015_hh | 2015 风险与回报组合选择 / 风险偏好
+total_asset_15      | 2015_hh | 2015 家庭总资产
+total_income_15     | 2015_hh | 2015 家庭总收入
+total_debt_15       | 2015_hh | 2015 家庭总负债
+total_consump_15    | 2015_hh | 2015 家庭总消费
+
+
+I. 2015 户主人口学变量（来自 2015_ind，hhead==1）
+
+sex_15              | 2015_ind | 2015 户主性别
+birthyr_15          | 2015_ind | 2015 户主出生年
+edu_15              | 2015_ind | 2015 户主文化程度
+age_15              | 派生变量 | 2015 户主年龄 = 2015 - birthyr_15
+
+
+四、建议使用方式
+----------------
+
+1. 如果分析 2019 全体家庭，使用 master_panel.csv。
+2. 如果需要严格三波追踪样本，使用 master_panel_tracking.csv，或在 master_panel.csv 中筛选 panel_15_17_19 == 1。
+3. 如果只研究 2019 主观感知与当期经济状况，可优先使用 2019 字段与 2019 金额字段。
+4. 如果研究跨期变化、风险偏好稳定性、面板预测，可联合使用 *_17、*_15 变量。
+5. 对金额变量是否需要平减、缩尾、取对数，应在正式建模前另行处理。

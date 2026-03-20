@@ -1,0 +1,4 @@
+tag,n,JSD,Accuracy,MAE,Spearman
+Task1 (no income info),200.0,0.4354,0.385,0.715,0.1016
+Task3 (income known),200.0,0.3406,0.48,0.785,0.221
+"Delta (T3 - T1, improvement)",,0.0948,0.095,-0.07,0.1194

@@ -1,0 +1,259 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+\graphicspath{{outputs/}}
+\captionsetup{font=small, labelfont=bf, skip=4pt}
+\setstretch{1.01}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!45!black,
+    urlcolor=blue!45!black
+}
+
+\title{\vspace{-1.2em}\textbf{LLM Household Economic Behavior Calibration}\\Preliminary Progress Report}
+\author{Sirui Zou}
+\date{March 20, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\vspace{-2.0em}
+
+\begin{abstract}
+This report establishes the first benchmark for household economic behavior using CHFS data. The current benchmark shows that B1 and B2 provide usable static-fit baselines, with especially strong predictive performance on \texttt{h5105}. The uncalibrated LLM already recovers substantial subgroup heterogeneity, matching empirical directions in 53 of 63 estimable cells (84.1\%). Its main failure is raw score calibration: the model compresses Likert-score distributions and miscalibrates consumption-category levels even when directional structure is partially correct. The next stage therefore focuses on calibrating the LLM, beginning with semantic similarity rating (SSR)-style elicitation.
+\end{abstract}
+
+\section{Benchmark Framework Overview}
+The benchmark is organized into three tiers. \textbf{Static fit} asks whether simulated subjective outcomes and consumption structure match the observed 2019 cross-section; this is the main completed module in the current report. \textbf{Cross-wave prediction} is reserved for future work and is not part of the current report. \textbf{Mechanism validation} asks whether simulated households react to real negative shocks in a directionally plausible way.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=1.2cm and 2.4cm,
+    box/.style={rectangle, rounded corners, draw=black, minimum width=3.1cm,
+                minimum height=0.9cm, align=center, font=\small},
+]
+\node[box, fill=gray!15] (data) {CHFS Tracking Panel\\2015 / 2017 / 2019\\12,638 households};
+\node[box, fill=blue!10, below left=1.6cm and 3.1cm of data] (t1)
+    {Tier 1: Static Fit\\Do simulated cross-sections match?};
+\node[box, fill=blue!10, below=1.6cm of data] (t2)
+    {Tier 2: Cross-Wave Prediction (future)\\Can 2015/2017 traits predict 2019 outcomes?};
+\node[box, fill=blue!10, below right=1.6cm and 3.1cm of data] (t3)
+    {Tier 3: Mechanism Validation\\Do shock responses look realistic?};
+\node[box, fill=orange!15, below=1.35cm of t2, minimum width=5.6cm] (base)
+    {B0 Ground Truth \quad B1 Ordered Logit\\B2 XGBoost \quad B3a Uncalibrated LLM};
+
+\draw[-{Latex[length=2.5mm]}] (data) -- (t1);
+\draw[-{Latex[length=2.5mm]}] (data) -- (t2);
+\draw[-{Latex[length=2.5mm]}] (data) -- (t3);
+\draw[-{Latex[length=2.5mm]}] (t1) -- (base);
+\draw[-{Latex[length=2.5mm]}] (t2) -- (base);
+\draw[-{Latex[length=2.5mm]}] (t3) -- (base);
+\end{tikzpicture}
+}
+\caption{Benchmark framework and baseline hierarchy.}
+\label{fig:benchmark_framework}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Benchmark Tiers and Baseline Models}
+\label{tab:benchmark_tiers}
+\small
+\begin{tabular}{llll}
+\toprule
+Tier & Label & Method & Role \\
+\midrule
+B0 & Ground truth & Actual CHFS distributions & Calibration target \\
+B1 & Statistical baseline & Ordered logit & Traditional lower bound \\
+B2 & ML baseline & XGBoost & Strong ML benchmark \\
+B3a & Uncalibrated LLM & EDSL + demographic prompting & Raw elicitation capability \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Data and Sample Construction}
+A key methodological question is whether an existing nationally representative household panel can serve as an LLM calibration target without any purpose-built lab experiment. The China Household Finance Survey (CHFS) is well suited for this first test because it combines rich household balance-sheet information with subjective economic perceptions. The working panel merges 2015, 2017, and 2019 household-level records by \texttt{hhid}, then retains only households observed in all three waves. After the within-wave merges and the removal of observations with missing focal outcomes, the final tracking panel contains \textbf{12,638 households}, while the 2019 cross-section used for static-fit benchmarking contains \textbf{34,643 households}. The cleaned panel consolidates 112 variables in \texttt{master\_panel.csv} and \texttt{master\_panel\_tracking.csv}, which now serve as the report-ready data sources.
+
+\begin{table}[htbp]
+\centering
+\caption{Variable Categories and Source Modules}
+\label{tab:variable_categories}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}X}
+\toprule
+Category & Key variables & Source module \\
+\midrule
+Demographics & Age, gender, education, rural, region, city tier & Household roster / master files \\
+Income and assets & Total income, total assets, total consumption & 2017/2019 master aggregates \\
+Liabilities & Total debt, housing debt, debt indicator & 2017/2019 master aggregates \\
+Risk preference & \texttt{h3104}, \texttt{h3101} & Subjective finance module \\
+Consumption structure & Food, housing, transport, education, medical, other & Consumption module \\
+Outcomes & \texttt{h5103}, \texttt{h5104}, \texttt{h5105} (Likert 1--5) & Subjective assessment module \\
+\bottomrule
+\end{tabularx}
+\vspace{0.4em}
+
+\begin{minipage}{0.95\textwidth}
+\footnotesize Notes: \texttt{h5103} records perceived income--expense balance. \texttt{h5104} and \texttt{h5105} are subjective retrospective assessments of income and consumption in 2018 relative to 2016, not objective realized changes. CHFS housing expenditure excludes imputed rent for owner-occupied housing, so housing shares are mechanically lower than official National Bureau of Statistics consumption tables.
+\end{minipage}
+\end{table}
+
+\input{outputs/table_section2_summary_stats.tex}
+
+\clearpage
+\section{Static-Fit Baselines: B1 and B2}
+The static-fit benchmark uses 2019 cross-sectional covariates to explain three subjective outcomes. This is a legitimate calibration task because the outcomes are themselves subjective survey responses rather than objective balance-sheet changes. Before presenting model results, Figures~\ref{fig:b0_outcomes} and~\ref{fig:b0_consumption} display the B0 ground-truth distributions that serve as calibration targets throughout the benchmark. Figure~\ref{fig:b0_outcomes} shows that the three focal Likert outcomes are notably left-skewed: the majority of households report a balanced or slight-surplus income--expense position, perceived income change clusters around the ``about the same'' category, and perceived consumption change is even more compressed toward the middle. Figure~\ref{fig:b0_consumption} shows that food dominates the consumption basket across all income quintiles, with its share declining gradually from Q1 to Q5 as housing, education, and other discretionary categories expand.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.93\textwidth]{fig_b0_outcome_distributions.png}
+    \caption{B0 ground truth for the three focal subjective outcomes.}
+    \label{fig:b0_outcomes}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.70\textwidth]{fig_b0_consumption_quintiles.png}
+    \caption{B0 ground truth for consumption structure by income quintile.}
+    \label{fig:b0_consumption}
+\end{figure}
+
+Against these targets, the ordered-logit baseline (B1) recovers the expected directional patterns. Lower income and lower assets are associated with worse perceived income--expense balance and worse perceived income change, while debt raises perceived strain in both models. The consumption-change model is especially informative: the coefficient on \texttt{h5104} is \textbf{0.443***}, indicating that perceived income deterioration is a strong within-household predictor of perceived consumption deterioration. Selected coefficients are reported in Table~\ref{tab:ordered_logit_selected}.
+
+\input{outputs/table_section3_ordered_logit_selected.tex}
+
+The XGBoost benchmark (B2) sharpens the same picture while also revealing which features carry the most predictive weight. For \texttt{h5103}, debt status, log income, and log assets dominate the feature ranking; for \texttt{h5104}, log income and debt status remain central; and for \texttt{h5105}, the contemporaneous subjective income signal \texttt{h5104} is by far the most important predictor, consistent with the ordered-logit result that perceived income change and perceived consumption change are strongly co-determined within the same retrospective assessment.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.97\textwidth]{fig_section3_xgboost_feature_importance.png}
+    \caption{Top XGBoost feature importance rankings across the three static-fit outcomes.}
+    \label{fig:xgb_importance}
+\end{figure}
+
+Taken together, B1 and B2 establish a usable static-fit baseline for the three focal outcomes. On the common holdout, XGBoost modestly outperforms ordered logit in both accuracy and distribution fit across all three outcomes, with the largest gain on \texttt{h5105} (accuracy \(0.548\) vs. \(0.469\), JSD \(0.034\) vs. \(0.078\)). The gap is smallest for \texttt{h5104}, where both models achieve similar quadratic kappa (\(0.183\) vs. \(0.202\)), suggesting that perceived income change is somewhat harder to capture from demographic and balance-sheet predictors alone. These results provide two statistical reference points of increasing complexity against which the LLM benchmarks in Section~5 are compared.
+
+\section{Preliminary Direction-Consistency Check}
+The mechanism module asks whether households exposed to real negative shocks exhibit subjective responses that can anchor a more behaviorally interpretable evaluation of LLM agents. The design compares single-shock treated households against a strict no-event control group that experienced neither a negative shock nor a windfall after 2017. This module provides a preliminary direction-consistency check, asking not only whether an agent looks realistic on average, but also whether it reacts to adversity in the correct direction. The design is observational rather than experimental, and several subgroup cells are \textit{N/A} due to small treated counts, so the results are best interpreted as suggestive behavioral-plausibility evidence rather than strict mechanism identification.
+
+\input{outputs/table_section4_shock_sizes.tex}
+
+\input{outputs/table_section4_main_effects.tex}
+
+Three empirical patterns matter most for the later LLM comparison. First, all four shock types worsen perceived income--expense balance, with the largest coefficient for economic deterioration (\(1.069^{***}\)). Second, serious illness and natural disaster both worsen perceived income change, while serious illness is associated with relatively higher reported consumption, plausibly reflecting forced medical spending rather than improved welfare. Third, the heterogeneity evidence is strongest for \texttt{h5104}: in the serious-illness specification, the coefficient rises from \(-0.061\) in Q1 to \(0.343^{**}\) in Q5, suggesting that the income-perception response is not homogeneous across the income distribution.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.63\textwidth]{fig_section4_heterogeneity_income.png}
+    \caption{Income-quintile heterogeneity in the serious-illness effect on perceived income change (\texttt{h5104}). The current 2D heterogeneity evidence is strongest for this outcome; the economic-deterioration subgroup estimates are sample-limited.}
+    \label{fig:heterogeneity_income}
+\end{figure}
+
+The 2D LLM comparison now extends this logic to subgroup direction consistency. Using the saved agent-level predictions, I reconstructed a full matrix that compares the subgroup-specific OLS sign to the LLM subgroup delta sign for urban/rural splits and income quintiles. Among the \textbf{63} estimable subgroup cells, the LLM matches the empirical direction in \textbf{53} cases (\textbf{84.1\%}). A naive random-sign baseline would achieve 50\% by chance, so the observed rate represents a 34-percentage-point improvement over chance, though a formal permutation test is left for the next iteration. The urban/rural block delivers 17 matches out of 21 comparable cells, while the income-quintile block delivers 36 matches out of 42. The main failures are concentrated in \texttt{h5105}, where the LLM often misses the sign of the subgroup consumption response under disaster and some man-made-shock cells. Cells marked \textit{N/A} are not omissions; they are cases where the corresponding OLS subgroup model is not estimable because treated counts fall below the threshold, especially for economic deterioration.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{fig_section4_direction_matrix.png}
+    \caption{Subgroup direction-consistency matrix for the 2D LLM benchmark. Green cells denote a sign match between subgroup OLS estimates and LLM subgroup deltas; red cells denote a mismatch; gray cells are not estimable in the OLS benchmark.}
+    \label{fig:direction_matrix}
+\end{figure}
+
+\section{B3a: Uncalibrated LLM}
+The uncalibrated LLM benchmark uses 200 sampled agents drawn from the tracking panel. The prompt aligns closely with the econometric baselines: demographics, province, rural status, region, city tier, annual income, income percentile, assets, debt, and risk preference are all included, and the sample-balance diagnostics show no statistically detectable divergence from the parent sample across the monitored dimensions (minimum \(p=0.0876\); with \(N=200\), these tests have limited power, so this is best read as no detected imbalance rather than confirmation of perfect balance).
+
+\subsection{Experimental Setup}
+The model used for the current round is \texttt{gemini-3-flash-preview} accessed via the EDSL API framework, chosen for cost and latency reasons rather than because it is presumed to be the capability frontier.
+
+\subsection{Consumption-Allocation Task}
+The consumption-allocation task provides a clean B3a benchmark because the model does not infer a subjective Likert label. Instead, it allocates annual spending across categories conditional on demographics, income, assets, debt, risk preference, and total consumption. The LLM recovers the broad Engel-pattern direction, and the true-vs.-predicted subgroup means across quintiles achieve an overall Spearman correlation of \textbf{0.65}. But the level calibration remains weak: average food share is underpredicted (34.0\% vs. 40.9\%), while housing is strongly overpredicted (16.6\% vs. 8.3\%), consistent with a prior shaped by datasets that include imputed rent. In other words, the model captures part of the heterogeneity structure while still missing the raw level distribution across categories.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[t]{0.63\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{fig_section3_consumption_q135.png}
+        \caption{Income-quintile composition comparison.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.34\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{fig_section3_rank_scatter.png}
+        \caption{Subgroup mean alignment.}
+    \end{subfigure}
+    \caption{Consumption-structure heterogeneity under the B3a uncalibrated LLM benchmark. The LLM reproduces the broad gradient across income groups, but it systematically over-allocates housing and under-allocates food.}
+    \label{fig:consumption_heterogeneity}
+\end{figure}
+
+\subsection{Unified Static-Fit Comparison}
+\input{outputs/table_section5_unified_comparison.tex}
+
+The unified comparison isolates the key finding of the current stage. On \texttt{h5105}, B3a reaches accuracy \(0.385\) with JSD \(0.435\), versus \(0.469/0.078\) for ordered logit and \(0.548/0.034\) for XGBoost. Elicitation format is a plausible contributor to this gap, but the current comparison is not strictly controlled because B1/B2 use large 2019 holdout samples whereas B3a uses 200 tracking-panel agents from a different sample frame and a non-frontier model. The evidence is therefore suggestive rather than decisive. Figure~\ref{fig:distribution_comparison} makes this visible in the score distributions: the LLM concentrates too heavily on score 2, compresses the tails, and produces skewed label frequencies even when many subgroup directions are correct.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.97\textwidth]{fig_section5_distribution_comparison.png}
+    \caption{Distribution comparison across B0 ground truth, the B1 ordered-logit baseline, and B3a LLM outputs.}
+    \label{fig:distribution_comparison}
+\end{figure}
+
+\subsection{Interpretation and Next-Step Motivation}
+One auxiliary result is consistent with that interpretation. When the true \texttt{h5104} value is injected into the \texttt{h5105} prompt (Task 3), the LLM improves by \(0.095\) in accuracy and reduces JSD by \(0.0948\). The improvement is not yet enough to close the gap to B1/B2, but it shows that the static-fit failure is at least partly a response-format problem rather than a complete lack of household-structure understanding.
+
+\section{Next Steps}
+The current evidence establishes a clear frontier for the next iteration. B1/B2 baselines are in place, the mechanism module now contains a subgroup direction-consistency matrix rather than only pooled shock effects, and the uncalibrated LLM already recovers many heterogeneity directions while failing on raw score calibration. That combination makes the next experiment straightforward: replace direct numeric elicitation with semantic similarity rating (SSR)-style elicitation, where the model is asked to map responses against verbal semantic anchors rather than emit a raw numeric Likert score directly, then test whether distributional calibration improves without sacrificing the subgroup-direction performance already visible in 2D.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.55cm and 0.12cm,
+    done/.style={rectangle, rounded corners, draw=green!55!black, fill=green!11,
+                 minimum width=2.35cm, minimum height=0.74cm, align=center, font=\small},
+    next/.style={rectangle, rounded corners, draw=blue!70!black, fill=blue!10,
+                 minimum width=2.35cm, minimum height=0.74cm, align=center, font=\small},
+    future/.style={rectangle, rounded corners, draw=gray!80, fill=gray!12,
+                   minimum width=2.35cm, minimum height=0.74cm, align=center, font=\small, dashed}
+]
+\node[done]  (d1) {Panel cleaning\\and merges};
+\node[done, right=of d1]  (d2) {B0 descriptive\\benchmarks};
+\node[done, right=of d2]  (d3) {B1/B2 static-fit\\baselines};
+\node[done, right=of d3]  (d4) {2D mechanism\\validation};
+\node[done, right=of d4]  (d5) {B3a LLM\\(2B + 2D)};
+\node[next, right=of d5]  (n1) {B3b SSR\\elicitation};
+\node[future, right=of n1] (f1) {B3c calibrated\\LLM};
+\node[future, right=of f1] (f2) {Cross-wave\\prediction};
+
+\draw[-{Latex[length=2.5mm]}] (d1)--(d2)--(d3)--(d4)--(d5)--(n1)--(f1)--(f2);
+\draw[red!70!black, thick, -{Latex[length=2.5mm]}] (n1.south) -- ++(0,-0.62)
+    node[below, font=\small\color{red!70!black}] {Immediate next step};
+\end{tikzpicture}
+}
+\caption{Research progress and next steps.}
+\label{fig:roadmap}
+\end{figure}
+
+\end{document}

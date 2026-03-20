@@ -1,0 +1,6 @@
+group,group_label,n_households,negative_other_raw_n,negative_other_raw_pct,min_other_raw,mean_other_raw,mean_other_clipped
+strict_no_event,No post-2017 event,11745,0,0.0,0.0,10449.63,10449.63
+pure_disaster,Natural disaster only,359,0,0.0,0.0,9125.19,9125.19
+pure_manmade,Man-made shock only,67,0,0.0,112.0,25559.52,25559.52
+pure_illness,Serious illness only,384,0,0.0,0.0,10764.93,10764.93
+pure_econ,Economic deterioration only,26,0,0.0,1012.0,10642.65,10642.65

@@ -1,0 +1,9 @@
+variable,treated_group,control_group,mean_treated,mean_control,diff,t_stat,p_value,smd,n_treated,n_control
+log_total_income_17,any_negative_shock,strict_no_post2017_event,10.0423,10.3474,-0.3051,-4.306,0.0,-0.1523,883,11746
+log_total_asset_17,any_negative_shock,strict_no_post2017_event,11.962,12.4022,-0.4401,-7.129,0.0,-0.2451,883,11746
+log_total_debt_17,any_negative_shock,strict_no_post2017_event,5.5928,4.5183,1.0745,5.301,0.0,0.203,731,9514
+log_total_consump_17,any_negative_shock,strict_no_post2017_event,10.4154,10.5369,-0.1215,-4.155,0.0,-0.1423,883,11746
+rural_17,any_negative_shock,strict_no_post2017_event,0.5696,0.4378,0.1319,7.628,0.0,0.266,883,11746
+age_17,any_negative_shock,strict_no_post2017_event,57.0725,56.4928,0.5797,1.377,0.1689,0.0462,883,11745
+edu_17,any_negative_shock,strict_no_post2017_event,2.7755,3.1037,-0.3281,-7.394,0.0,-0.2401,882,11741
+h3104,any_negative_shock,strict_no_post2017_event,4.7282,4.6702,0.058,1.406,0.16,0.0502,883,11738

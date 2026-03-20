@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+*.dta
+*.sqlite
+*.aux
+*.log
+*.out
+archive/
+archives/
+checkpoint/
+checkpoints/

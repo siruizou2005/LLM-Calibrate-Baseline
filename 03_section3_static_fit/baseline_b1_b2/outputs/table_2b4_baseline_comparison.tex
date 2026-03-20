@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Table 2B-4: Baseline Model Comparison (B1: Ordered Logit vs.\ B2: XGBoost)}
+\label{tab:baseline_comparison}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{B1: Ordered Logit} & \multicolumn{3}{c}{B2: XGBoost} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Target & Accuracy & $\kappa$ & JSD & Accuracy & $\kappa$ & JSD \\
+\midrule
+h5103 & 0.4506 & 0.2072 & 0.135391 & 0.4654 & 0.2773 & 0.098202 \\
+h5104 & 0.4673 & 0.1827 & 0.069851 & 0.4852 & 0.2016 & 0.065785 \\
+h5105 & 0.4685 & 0.1995 & 0.077628 & 0.5481 & 0.1918 & 0.03412 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes:} Both B1 and B2 evaluated on the same 30\% holdout (random\_state=42). B1 = Ordered Logit, argmax of predicted probabilities on test set. B2 = XGBoost best model from GridSearchCV. $\kappa$ = quadratic-weighted Cohen's Kappa. JSD = Jensen--Shannon divergence (class distributions).
+\end{tablenotes}
+\end{table}

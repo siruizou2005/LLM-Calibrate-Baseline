@@ -1,0 +1,6 @@
+shock_group,n,food_true_mean,food_pred_mean,food_mae,resident_true_mean,resident_pred_mean,resident_mae,travel_true_mean,travel_pred_mean,travel_mae,educ_true_mean,educ_pred_mean,educ_mae,medical_true_mean,medical_pred_mean,medical_mae,other_true_mean,other_pred_mean,other_mae
+control,100,38.91,39.79,17.4,10.95,19.86,15.48,12.33,14.18,10.4,8.08,8.86,8.77,15.22,12.42,12.46,14.51,5.11,10.9
+disaster,60,40.5,39.18,15.06,8.75,20.86,13.92,13.86,12.49,11.15,6.95,6.21,8.6,16.03,14.95,10.32,13.91,6.41,8.69
+manmade,56,31.36,32.81,13.17,9.04,19.4,14.17,11.56,13.62,10.34,7.75,6.8,8.71,25.67,23.19,20.35,14.61,4.76,10.81
+illness,60,29.14,30.97,12.67,7.73,14.67,9.61,8.74,10.55,7.8,4.94,5.04,5.19,34.49,34.61,21.4,14.96,4.49,11.42
+econ,23,31.92,34.93,12.3,13.09,24.29,17.67,12.15,12.91,10.55,5.8,7.74,5.5,22.66,15.83,20.1,14.38,5.83,10.8

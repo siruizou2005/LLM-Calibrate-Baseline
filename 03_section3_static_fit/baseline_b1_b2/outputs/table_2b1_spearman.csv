@@ -1,0 +1,13 @@
+Subgroup,N,Spearman_r,p_value
+Full sample,34189,0.2289,0.0
+Urban (rural=0),22129,0.2427,0.0
+Rural (rural=1),12060,0.1913,0.0
+Region 1,12776,0.2457,0.0
+Region 2,7414,0.2227,0.0
+Region 3,10310,0.2161,0.0
+Region 4,3689,0.2227,0.0
+Income Q1,6597,0.1889,0.0
+Income Q2,6671,0.176,0.0
+Income Q3,6704,0.1881,0.0
+Income Q4,6717,0.2172,0.0
+Income Q5,6736,0.2652,0.0
