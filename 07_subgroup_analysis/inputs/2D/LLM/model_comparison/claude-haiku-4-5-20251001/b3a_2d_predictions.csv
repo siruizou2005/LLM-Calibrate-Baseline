@@ -1,0 +1,300 @@
+sample_index,hhid,shock_group,shock_label,h5103_true,h5104_true,h5105_true,h5103_pred,h5104_pred,h5105_pred
+0,2015005618,disaster,Natural disaster,2.0,2.0,1.0,4,5,5
+1,2015004635,disaster,Natural disaster,5.0,5.0,1.0,4,5,4
+2,2013014031,disaster,Natural disaster,2.0,4.0,3.0,5,5,5
+3,2013027432,disaster,Natural disaster,1.0,2.0,1.0,5,5,5
+4,2013025872,disaster,Natural disaster,5.0,5.0,1.0,3,5,5
+5,2015016224,disaster,Natural disaster,3.0,2.0,1.0,5,5,5
+6,2013007737,disaster,Natural disaster,5.0,5.0,5.0,4,5,5
+7,2013021526,disaster,Natural disaster,3.0,3.0,3.0,5,5,5
+8,2013007750,disaster,Natural disaster,3.0,5.0,1.0,4,5,5
+9,2013004682,disaster,Natural disaster,5.0,2.0,1.0,5,5,5
+10,2013006247,disaster,Natural disaster,4.0,4.0,3.0,5,5,5
+11,2013005002,disaster,Natural disaster,4.0,5.0,2.0,4,5,5
+12,2015020591,disaster,Natural disaster,3.0,2.0,2.0,4,5,5
+13,2013005453,disaster,Natural disaster,4.0,4.0,2.0,4,5,5
+14,2015014584,disaster,Natural disaster,4.0,2.0,1.0,5,5,5
+15,2013024163,disaster,Natural disaster,2.0,4.0,2.0,5,5,5
+16,2013005704,disaster,Natural disaster,2.0,2.0,1.0,4,5,5
+17,2013019019,disaster,Natural disaster,3.0,2.0,3.0,3,5,5
+18,2015030902,disaster,Natural disaster,2.0,2.0,2.0,4,5,5
+19,2015003370,disaster,Natural disaster,3.0,5.0,1.0,2,4,4
+20,2013026945,disaster,Natural disaster,2.0,2.0,3.0,4,5,5
+21,2015033628,disaster,Natural disaster,3.0,5.0,5.0,4,5,5
+22,2015032098,disaster,Natural disaster,3.0,4.0,2.0,4,5,5
+23,2015012795,disaster,Natural disaster,2.0,3.0,3.0,2,4,4
+24,2013026935,disaster,Natural disaster,4.0,3.0,1.0,4,5,5
+25,2013006774,disaster,Natural disaster,2.0,3.0,3.0,4,5,4
+26,2013005714,disaster,Natural disaster,4.0,3.0,1.0,4,5,5
+27,2015022767,disaster,Natural disaster,3.0,3.0,3.0,4,5,5
+28,2013026987,disaster,Natural disaster,2.0,4.0,1.0,5,5,5
+29,2013006127,disaster,Natural disaster,4.0,5.0,2.0,5,5,5
+30,2013021020,disaster,Natural disaster,5.0,4.0,5.0,5,5,5
+31,2015016227,disaster,Natural disaster,5.0,2.0,3.0,4,5,4
+32,2013026069,disaster,Natural disaster,5.0,3.0,2.0,5,5,5
+33,2013014042,disaster,Natural disaster,3.0,2.0,3.0,4,5,5
+34,2013004987,disaster,Natural disaster,4.0,4.0,4.0,4,5,5
+35,2015016158,disaster,Natural disaster,3.0,2.0,2.0,4,5,4
+36,2013005745,disaster,Natural disaster,3.0,3.0,2.0,4,5,5
+37,2013023304,disaster,Natural disaster,1.0,4.0,4.0,4,5,5
+38,2013028111,disaster,Natural disaster,1.0,3.0,1.0,4,4,5
+39,2013028101,disaster,Natural disaster,5.0,5.0,2.0,4,5,5
+40,2013006252,disaster,Natural disaster,2.0,2.0,3.0,5,5,5
+41,2013027584,disaster,Natural disaster,3.0,2.0,2.0,3,5,4
+42,2013004222,disaster,Natural disaster,4.0,2.0,1.0,4,5,5
+43,2013006094,disaster,Natural disaster,4.0,3.0,3.0,5,5,5
+44,2013027337,disaster,Natural disaster,5.0,3.0,3.0,4,5,5
+45,2015020623,disaster,Natural disaster,5.0,5.0,2.0,4,5,5
+46,2013027387,disaster,Natural disaster,3.0,3.0,2.0,5,5,5
+47,2013020285,disaster,Natural disaster,3.0,3.0,3.0,4,5,5
+48,2013004579,disaster,Natural disaster,3.0,4.0,2.0,4,5,5
+49,2015004875,disaster,Natural disaster,3.0,3.0,3.0,5,5,5
+50,2015033618,disaster,Natural disaster,3.0,3.0,2.0,4,5,4
+51,2013004198,disaster,Natural disaster,4.0,5.0,1.0,4,5,5
+52,2015020570,disaster,Natural disaster,5.0,5.0,1.0,4,5,5
+53,2013006099,disaster,Natural disaster,3.0,3.0,3.0,3,5,4
+54,2013007183,disaster,Natural disaster,3.0,4.0,4.0,5,5,5
+55,2013012965,disaster,Natural disaster,2.0,3.0,2.0,3,4,5
+56,2013003970,disaster,Natural disaster,3.0,3.0,2.0,4,5,5
+57,2015015411,disaster,Natural disaster,2.0,2.0,2.0,5,5,5
+58,2013024419,disaster,Natural disaster,5.0,3.0,2.0,4,5,5
+59,2013017508,disaster,Natural disaster,2.0,3.0,1.0,4,5,5
+60,2013000095,manmade,Man-made shock,3.0,2.0,2.0,1,3,3
+61,2013001377,manmade,Man-made shock,5.0,2.0,1.0,4,3,5
+62,2015003248,manmade,Man-made shock,2.0,3.0,3.0,3,4,4
+63,2015003282,manmade,Man-made shock,3.0,3.0,1.0,5,5,5
+64,2013003035,manmade,Man-made shock,4.0,2.0,1.0,4,5,4
+65,2015003495,manmade,Man-made shock,5.0,5.0,1.0,4,5,4
+66,2015004528,manmade,Man-made shock,3.0,5.0,1.0,3,5,4
+67,2013004647,manmade,Man-made shock,3.0,2.0,2.0,4,3,5
+68,2015006656,manmade,Man-made shock,2.0,2.0,2.0,3,4,5
+69,2013004978,manmade,Man-made shock,3.0,3.0,3.0,4,4,5
+70,2015006889,manmade,Man-made shock,3.0,2.0,3.0,4,3,5
+71,2015007616,manmade,Man-made shock,5.0,4.0,1.0,4,5,5
+72,2013006626,manmade,Man-made shock,4.0,5.0,3.0,4,5,5
+73,2015009747,manmade,Man-made shock,4.0,5.0,2.0,4,3,4
+74,2013008082,manmade,Man-made shock,5.0,5.0,1.0,2,3,3
+75,2013008486,manmade,Man-made shock,3.0,3.0,2.0,2,3,3
+76,2015012008,manmade,Man-made shock,4.0,3.0,1.0,4,3,5
+77,2013009575,manmade,Man-made shock,4.0,3.0,2.0,4,3,5
+78,2013009797,manmade,Man-made shock,2.0,2.0,2.0,3,3,5
+79,2013011088,manmade,Man-made shock,3.0,4.0,2.0,4,5,5
+80,2015015416,manmade,Man-made shock,4.0,3.0,3.0,5,5,5
+81,2013011670,manmade,Man-made shock,4.0,5.0,4.0,4,5,5
+82,2015015814,manmade,Man-made shock,3.0,2.0,4.0,5,5,5
+83,2013012001,manmade,Man-made shock,2.0,2.0,2.0,5,5,5
+84,2013012633,manmade,Man-made shock,5.0,2.0,2.0,5,5,5
+85,2015018196,manmade,Man-made shock,3.0,3.0,3.0,5,5,5
+86,2013013868,manmade,Man-made shock,3.0,2.0,2.0,5,5,5
+87,2015019682,manmade,Man-made shock,2.0,3.0,3.0,4,5,5
+88,2013014699,manmade,Man-made shock,5.0,3.0,1.0,4,5,5
+89,2013014747,manmade,Man-made shock,2.0,3.0,2.0,4,3,3
+90,2013015517,manmade,Man-made shock,2.0,2.0,2.0,3,5,5
+91,2013016743,manmade,Man-made shock,5.0,4.0,4.0,5,5,5
+92,2013017158,manmade,Man-made shock,3.0,4.0,2.0,5,5,5
+93,2013017169,manmade,Man-made shock,5.0,4.0,3.0,4,5,5
+94,2013017510,manmade,Man-made shock,4.0,5.0,3.0,4,3,5
+95,2013017540,manmade,Man-made shock,2.0,5.0,3.0,4,4,4
+96,2013017581,manmade,Man-made shock,3.0,3.0,4.0,4,5,5
+97,2013018157,manmade,Man-made shock,5.0,2.0,2.0,4,3,4
+98,2013018670,manmade,Man-made shock,5.0,3.0,3.0,4,5,5
+99,2013019868,manmade,Man-made shock,3.0,3.0,4.0,4,3,5
+100,2015030668,manmade,Man-made shock,3.0,4.0,4.0,4,3,5
+101,2013022515,manmade,Man-made shock,3.0,3.0,4.0,5,5,5
+102,2015031147,manmade,Man-made shock,4.0,4.0,2.0,3,5,3
+103,2015032601,manmade,Man-made shock,3.0,2.0,2.0,4,5,5
+104,2013024300,manmade,Man-made shock,4.0,4.0,3.0,3,3,3
+105,2015033077,manmade,Man-made shock,4.0,4.0,1.0,4,3,5
+106,2015033681,manmade,Man-made shock,4.0,2.0,2.0,4,3,5
+107,2013024999,manmade,Man-made shock,4.0,2.0,2.0,3,3,5
+108,2013025263,manmade,Man-made shock,2.0,2.0,3.0,5,5,5
+109,2013025696,manmade,Man-made shock,3.0,2.0,2.0,3,5,5
+110,2013025884,manmade,Man-made shock,5.0,3.0,2.0,3,5,5
+111,2015036028,manmade,Man-made shock,5.0,4.0,2.0,4,5,5
+112,2013027375,manmade,Man-made shock,2.0,2.0,2.0,5,5,5
+113,2013027829,manmade,Man-made shock,3.0,2.0,1.0,3,5,5
+114,2015037084,manmade,Man-made shock,4.0,2.0,1.0,3,5,4
+115,2013028065,manmade,Man-made shock,2.0,2.0,3.0,4,5,5
+116,2013018216,illness,Serious illness,5.0,3.0,1.0,4,4,5
+117,2015030412,illness,Serious illness,5.0,3.0,1.0,5,5,5
+118,2015015261,illness,Serious illness,4.0,5.0,3.0,5,5,5
+119,2013023766,illness,Serious illness,3.0,2.0,3.0,5,5,5
+120,2013005819,illness,Serious illness,3.0,3.0,3.0,4,3,5
+121,2013001219,illness,Serious illness,4.0,2.0,1.0,5,3,5
+122,2015016032,illness,Serious illness,4.0,3.0,1.0,5,5,5
+123,2013022022,illness,Serious illness,3.0,2.0,2.0,4,3,5
+124,2015033935,illness,Serious illness,4.0,2.0,2.0,5,5,5
+125,2013003647,illness,Serious illness,5.0,3.0,5.0,5,5,5
+126,2013000879,illness,Serious illness,3.0,2.0,2.0,4,3,5
+127,2013009907,illness,Serious illness,5.0,4.0,1.0,5,5,5
+128,2013004426,illness,Serious illness,5.0,2.0,2.0,4,3,5
+129,2013017492,illness,Serious illness,3.0,3.0,2.0,5,5,5
+130,2015015839,illness,Serious illness,2.0,2.0,2.0,4,5,5
+131,2013004483,illness,Serious illness,3.0,4.0,2.0,4,4,5
+132,2013012295,illness,Serious illness,3.0,3.0,3.0,4,5,5
+133,2013018905,illness,Serious illness,4.0,2.0,2.0,5,5,5
+134,2013026810,illness,Serious illness,3.0,2.0,2.0,5,5,5
+135,2013026576,illness,Serious illness,5.0,2.0,1.0,5,5,5
+136,2013014358,illness,Serious illness,2.0,2.0,1.0,4,3,5
+137,2015033941,illness,Serious illness,4.0,3.0,3.0,4,3,5
+138,2013025242,illness,Serious illness,3.0,5.0,1.0,4,5,5
+139,2013002966,illness,Serious illness,3.0,2.0,2.0,5,5,5
+140,2013013825,illness,Serious illness,5.0,3.0,2.0,4,5,5
+141,2013026775,illness,Serious illness,5.0,4.0,4.0,4,5,5
+142,2013024287,illness,Serious illness,5.0,2.0,2.0,4,3,5
+143,2015009763,illness,Serious illness,3.0,4.0,1.0,5,5,5
+144,2015030935,illness,Serious illness,5.0,3.0,1.0,5,5,5
+145,2015015228,illness,Serious illness,5.0,5.0,1.0,4,3,5
+146,2013013502,illness,Serious illness,3.0,2.0,2.0,4,5,5
+147,2013026801,illness,Serious illness,4.0,4.0,3.0,4,3,5
+148,2015027104,illness,Serious illness,3.0,4.0,4.0,5,5,5
+149,2013004327,illness,Serious illness,4.0,5.0,5.0,5,5,5
+150,2015002515,illness,Serious illness,4.0,2.0,2.0,4,5,5
+151,2013016288,illness,Serious illness,5.0,3.0,1.0,4,5,5
+152,2015009984,illness,Serious illness,5.0,5.0,2.0,4,5,5
+153,2015011712,illness,Serious illness,4.0,4.0,2.0,3,3,3
+154,2015003096,illness,Serious illness,2.0,5.0,3.0,4,3,5
+155,2013005310,illness,Serious illness,3.0,2.0,3.0,5,3,5
+156,2013009427,illness,Serious illness,3.0,2.0,2.0,4,3,5
+157,2015010120,illness,Serious illness,2.0,2.0,2.0,5,3,5
+158,2015018228,illness,Serious illness,3.0,2.0,2.0,5,5,5
+159,2015015812,illness,Serious illness,3.0,2.0,1.0,5,5,5
+160,2015001023,illness,Serious illness,3.0,5.0,5.0,4,3,5
+161,2013024188,illness,Serious illness,4.0,4.0,2.0,5,5,5
+162,2013026734,illness,Serious illness,3.0,2.0,1.0,4,3,5
+163,2015010167,illness,Serious illness,3.0,1.0,1.0,5,5,5
+164,2013027176,illness,Serious illness,4.0,4.0,1.0,4,5,5
+165,2015030942,illness,Serious illness,3.0,3.0,4.0,5,5,5
+166,2015029656,illness,Serious illness,5.0,3.0,3.0,5,3,5
+167,2013024298,illness,Serious illness,4.0,2.0,2.0,4,3,5
+168,2015008760,illness,Serious illness,5.0,3.0,1.0,5,5,5
+169,2013008206,illness,Serious illness,3.0,2.0,1.0,2,4,5
+170,2013023101,illness,Serious illness,3.0,3.0,3.0,5,3,5
+171,2013020181,illness,Serious illness,4.0,2.0,2.0,4,5,5
+172,2015032642,illness,Serious illness,3.0,3.0,2.0,5,5,5
+173,2015014382,illness,Serious illness,4.0,3.0,3.0,5,5,5
+174,2013027924,illness,Serious illness,5.0,5.0,2.0,4,3,5
+175,2013018921,illness,Serious illness,5.0,2.0,3.0,5,5,5
+176,2015000162,econ,Economic deterioration,3.0,2.0,2.0,5,5,5
+177,2015001306,econ,Economic deterioration,5.0,2.0,2.0,5,5,5
+178,2015002052,econ,Economic deterioration,4.0,4.0,2.0,5,5,5
+179,2015002381,econ,Economic deterioration,5.0,5.0,1.0,5,5,5
+180,2013004382,econ,Economic deterioration,2.0,2.0,2.0,5,5,5
+181,2013004959,econ,Economic deterioration,5.0,3.0,1.0,5,5,5
+182,2013005279,econ,Economic deterioration,3.0,3.0,3.0,5,5,5
+183,2013005319,econ,Economic deterioration,3.0,2.0,1.0,5,5,5
+184,2015012179,econ,Economic deterioration,3.0,3.0,3.0,5,5,5
+185,2013009767,econ,Economic deterioration,5.0,5.0,5.0,5,5,5
+186,2015014629,econ,Economic deterioration,2.0,2.0,4.0,5,5,5
+187,2013012038,econ,Economic deterioration,5.0,5.0,2.0,5,5,5
+188,2015017745,econ,Economic deterioration,5.0,1.0,3.0,5,5,5
+189,2015018167,econ,Economic deterioration,5.0,4.0,1.0,5,5,5
+190,2013014711,econ,Economic deterioration,5.0,4.0,2.0,5,5,5
+191,2015022491,econ,Economic deterioration,2.0,2.0,2.0,5,5,5
+192,2013017835,econ,Economic deterioration,5.0,5.0,3.0,5,5,5
+193,2015025119,econ,Economic deterioration,3.0,5.0,1.0,5,5,5
+194,2013021057,econ,Economic deterioration,5.0,2.0,1.0,5,5,5
+195,2015029783,econ,Economic deterioration,3.0,3.0,2.0,5,5,5
+196,2013023071,econ,Economic deterioration,5.0,2.0,1.0,5,5,5
+197,2015032220,econ,Economic deterioration,5.0,5.0,5.0,5,5,5
+198,2013025735,econ,Economic deterioration,4.0,3.0,1.0,5,5,5
+199,2013026969,control,No event (control),4.0,3.0,2.0,2,3,2
+200,2013027760,control,No event (control),3.0,4.0,3.0,2,3,3
+201,2015012163,control,No event (control),3.0,3.0,3.0,2,3,3
+202,2015030653,control,No event (control),4.0,4.0,2.0,3,3,3
+203,2013017617,control,No event (control),2.0,2.0,2.0,2,3,2
+204,2015027906,control,No event (control),2.0,3.0,2.0,3,3,3
+205,2015012293,control,No event (control),2.0,3.0,3.0,2,3,2
+206,2013004599,control,No event (control),4.0,3.0,3.0,3,3,3
+207,2013011671,control,No event (control),4.0,3.0,1.0,2,3,3
+208,2013012367,control,No event (control),2.0,2.0,2.0,2,3,2
+209,2015030330,control,No event (control),4.0,2.0,2.0,2,2,2
+210,2015028240,control,No event (control),3.0,3.0,3.0,2,2,2
+211,2015014621,control,No event (control),3.0,3.0,3.0,3,3,3
+212,2013025823,control,No event (control),2.0,3.0,4.0,2,3,3
+213,2013002107,control,No event (control),3.0,3.0,2.0,2,3,3
+214,2013014039,control,No event (control),2.0,3.0,3.0,3,3,3
+215,2015015225,control,No event (control),3.0,2.0,2.0,2,3,3
+216,2015003357,control,No event (control),3.0,5.0,3.0,3,3,2
+217,2015024188,control,No event (control),5.0,3.0,3.0,3,3,3
+218,2013002046,control,No event (control),3.0,2.0,2.0,2,3,3
+219,2015006621,control,No event (control),2.0,2.0,3.0,2,3,3
+220,2013016993,control,No event (control),3.0,3.0,1.0,2,2,2
+221,2015016018,control,No event (control),3.0,2.0,2.0,3,3,3
+222,2013006227,control,No event (control),2.0,4.0,2.0,3,3,3
+223,2013003205,control,No event (control),3.0,3.0,3.0,3,3,3
+224,2015001105,control,No event (control),2.0,2.0,2.0,2,3,2
+225,2013016791,control,No event (control),3.0,2.0,1.0,3,3,3
+226,2015014884,control,No event (control),3.0,3.0,3.0,2,2,2
+227,2013023644,control,No event (control),4.0,3.0,3.0,3,3,3
+228,2015032629,control,No event (control),4.0,3.0,3.0,3,3,3
+229,2015030394,control,No event (control),4.0,4.0,4.0,3,3,3
+230,2013020447,control,No event (control),4.0,3.0,2.0,3,3,2
+231,2015012898,control,No event (control),3.0,3.0,2.0,3,3,3
+232,2015005117,control,No event (control),3.0,2.0,2.0,2,3,2
+233,2015017912,control,No event (control),3.0,3.0,2.0,2,3,2
+234,2015015705,control,No event (control),4.0,4.0,1.0,2,2,2
+235,2015033674,control,No event (control),5.0,5.0,1.0,2,3,3
+236,2015024913,control,No event (control),3.0,2.0,2.0,3,3,3
+237,2015012910,control,No event (control),3.0,4.0,2.0,2,3,2
+238,2015006847,control,No event (control),5.0,2.0,4.0,3,3,3
+239,2013009677,control,No event (control),5.0,3.0,1.0,3,3,3
+240,2013008233,control,No event (control),2.0,2.0,3.0,1,3,3
+241,2015006866,control,No event (control),4.0,3.0,2.0,3,3,3
+242,2015012164,control,No event (control),2.0,2.0,2.0,3,3,3
+243,2013004354,control,No event (control),2.0,2.0,3.0,2,3,3
+244,2013023680,control,No event (control),3.0,4.0,1.0,3,3,3
+245,2015011758,control,No event (control),3.0,2.0,3.0,2,3,3
+246,2015011370,control,No event (control),1.0,3.0,1.0,2,3,3
+247,2013027767,control,No event (control),3.0,3.0,3.0,3,3,3
+248,2013021643,control,No event (control),3.0,3.0,3.0,3,3,3
+249,2015000039,control,No event (control),2.0,2.0,2.0,2,2,2
+250,2015015191,control,No event (control),2.0,3.0,2.0,3,3,2
+251,2013023261,control,No event (control),5.0,3.0,1.0,3,3,3
+252,2013023859,control,No event (control),5.0,4.0,2.0,4,3,3
+253,2015025808,control,No event (control),5.0,5.0,1.0,1,3,3
+254,2015030320,control,No event (control),3.0,2.0,2.0,2,3,3
+255,2013023302,control,No event (control),3.0,3.0,3.0,2,3,2
+256,2013023931,control,No event (control),2.0,2.0,2.0,2,2,2
+257,2015006870,control,No event (control),3.0,1.0,1.0,2,3,2
+258,2015022309,control,No event (control),2.0,2.0,3.0,2,3,3
+259,2013001757,control,No event (control),4.0,3.0,2.0,3,3,3
+260,2013025086,control,No event (control),4.0,2.0,2.0,3,3,3
+261,2013011428,control,No event (control),2.0,3.0,3.0,3,3,2
+262,2015010059,control,No event (control),4.0,2.0,2.0,5,3,3
+263,2015016306,control,No event (control),3.0,3.0,3.0,3,3,3
+264,2013014357,control,No event (control),2.0,2.0,3.0,2,3,2
+265,2015022806,control,No event (control),1.0,2.0,3.0,3,3,2
+266,2013025910,control,No event (control),5.0,2.0,2.0,3,3,3
+267,2015030561,control,No event (control),4.0,3.0,3.0,3,3,3
+268,2015003656,control,No event (control),5.0,5.0,3.0,2,3,3
+269,2013000941,control,No event (control),3.0,2.0,2.0,3,3,3
+270,2013013830,control,No event (control),3.0,2.0,2.0,2,3,3
+271,201108303,control,No event (control),2.0,2.0,3.0,2,3,2
+272,2013012674,control,No event (control),3.0,3.0,4.0,3,3,3
+273,2013002411,control,No event (control),2.0,2.0,2.0,2,2,2
+274,2013008468,control,No event (control),5.0,3.0,1.0,2,3,3
+275,2013012917,control,No event (control),4.0,5.0,1.0,3,3,3
+276,2013025360,control,No event (control),3.0,4.0,4.0,3,3,3
+277,2013011010,control,No event (control),5.0,5.0,1.0,4,3,3
+278,2013006760,control,No event (control),4.0,3.0,1.0,3,3,2
+279,2015024192,control,No event (control),3.0,3.0,1.0,3,3,3
+280,2015030536,control,No event (control),2.0,2.0,2.0,3,3,3
+281,2013022269,control,No event (control),3.0,3.0,3.0,3,3,3
+282,2015033913,control,No event (control),4.0,3.0,3.0,3,3,3
+283,2015003497,control,No event (control),3.0,4.0,2.0,3,3,3
+284,2013023714,control,No event (control),4.0,3.0,2.0,3,3,3
+285,2013009543,control,No event (control),4.0,5.0,1.0,2,2,2
+286,2015003305,control,No event (control),3.0,2.0,2.0,2,3,2
+287,2013020156,control,No event (control),3.0,3.0,3.0,2,2,2
+288,2013012472,control,No event (control),2.0,2.0,2.0,2,3,3
+289,2013005838,control,No event (control),3.0,3.0,3.0,3,3,3
+290,2013004529,control,No event (control),3.0,3.0,2.0,2,3,3
+291,2013017138,control,No event (control),2.0,5.0,1.0,2,2,2
+292,2013023825,control,No event (control),3.0,3.0,3.0,3,3,3
+293,2013005429,control,No event (control),4.0,3.0,2.0,3,3,3
+294,2013004520,control,No event (control),3.0,3.0,3.0,3,3,3
+295,2015011491,control,No event (control),4.0,2.0,2.0,1,3,3
+296,2015016039,control,No event (control),2.0,2.0,3.0,4,3,3
+297,2013026749,control,No event (control),4.0,2.0,2.0,2,2,2
+298,2013022599,control,No event (control),2.0,3.0,3.0,2,2,2

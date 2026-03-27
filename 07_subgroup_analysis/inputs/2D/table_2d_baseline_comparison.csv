@@ -1,0 +1,13 @@
+shock,shock_label,target,target_label,treated_year_rule,n_train,n_test,B1_accuracy,B1_kappa,B1_JSD,B2_accuracy,B2_kappa,B2_JSD
+disaster,Natural disaster,h5103,Income-expense balance,shock_year==2018,6866.0,2943.0,0.437,0.1048,0.168357,0.437,0.101,0.162568
+disaster,Natural disaster,h5104,Perceived income change,shock_year==2018,6867.0,2944.0,0.4572,0.1295,0.081989,0.4599,0.1351,0.081428
+disaster,Natural disaster,h5105,Perceived consumption change,shock_year==2018,6859.0,2940.0,0.432,0.1078,0.104443,0.4327,0.093,0.093034
+manmade,Man-made shock,h5103,Income-expense balance,shock_year==2018,6719.0,2880.0,0.4313,0.1035,0.161461,0.4372,0.103,0.15748
+manmade,Man-made shock,h5104,Perceived income change,shock_year==2018,6721.0,2881.0,0.4682,0.1398,0.079984,0.4672,0.1234,0.076142
+manmade,Man-made shock,h5105,Perceived consumption change,shock_year==2018,6712.0,2877.0,0.4247,0.0816,0.099942,0.44,0.0922,0.089445
+illness,Serious illness,h5103,Income-expense balance,shock_year==2018,6855.0,2939.0,0.4386,0.1198,0.164887,0.4382,0.1107,0.162244
+illness,Serious illness,h5104,Perceived income change,shock_year==2018,6857.0,2940.0,0.4571,0.1065,0.080736,0.4595,0.1017,0.077915
+illness,Serious illness,h5105,Perceived consumption change,shock_year==2018,6850.0,2936.0,0.4295,0.1126,0.099284,0.4261,0.1016,0.074649
+econ,Economic deterioration,h5103,Income-expense balance,shock_year==2018,,,,,,,,
+econ,Economic deterioration,h5104,Perceived income change,shock_year==2018,,,,,,,,
+econ,Economic deterioration,h5105,Perceived consumption change,shock_year==2018,,,,,,,,

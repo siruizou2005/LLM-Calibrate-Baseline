@@ -28,6 +28,7 @@ The baseline hierarchy used throughout the project is:
 - `04_section4_mechanism_validation/`: empirical shock-response checks, predictive baselines, and 2D LLM mechanism exercises
 - `05_section5_b3a_unified_comparison/`: scripts and consolidated outputs for the unified comparison stage
 - `06_report_source/`: LaTeX source, report-asset builder, curated source outputs, and the current PDF report
+- `07_subgroup_analysis/`: compact subgroup-analysis package with minimal inputs, runnable code, generated outputs, and the related upstream scripts
 
 ## What Is Included
 
